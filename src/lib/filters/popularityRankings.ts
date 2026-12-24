@@ -186,6 +186,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'mcp-victoriametrics-community-mcp-victoriametrics',
     'mcp-victoriametrics-community-mcp-victorialogs',
     'seedtopic-mcp',
+    'conductor-local-mcp',
   ],
 
   'apis-integrations': [
@@ -275,6 +276,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'google-slides-development-api',
     'google-photos-photography-api',
     'google-safe-browsing-anti-malware-api',
+    'pangolinfo-amazon-scraper-api',
   ],
 
   'design-creative': [
@@ -770,6 +772,9 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'copyhop-artifact-debugger',
     'difftape-git-diff-animation',
     '1ndependence-supplier-csv-checker',
+    'repoready-repository-checklist',
+    'termexo-terminal-workbench',
+    'ax-engine-sglang-replay',
     'csv-import-guard',
   ],
 
@@ -1157,6 +1162,7 @@ export const CATEGORY_POPULARITY_SEQUENCES: Record<CategorySlug, readonly string
     'redblobgames-interactive-algorithms',
     'cssbattle-css-code-golf',
     'seeing-theory-brown-probability',
+    'codingkit-docker-tutorial',
   ],
 
   'student-benefits': [

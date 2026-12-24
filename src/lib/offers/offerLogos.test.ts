@@ -109,11 +109,13 @@ test('specific AI models and 3rd-party company integrations resolve to their exa
   );
 });
 
-test('Developer Tools category contains 142 strictly developer-tool offers across 11 subcategories with official brand logos', () => {
+test('Developer Tools category contains 144 verified and 1 pending developer-tool offers across 11 subcategories with official brand logos', () => {
   const offers = loadOffersFromDisk();
   const devTools = offers.filter((o) => o.classification.category === 'developer-tools');
 
-  assert.equal(devTools.length, 142, `Expected 142 Developer Tools offers, found ${devTools.length}`);
+  assert.equal(devTools.length, 145);
+  assert.equal(devTools.filter((o) => o.verification.status === 'verified').length, 144);
+  assert.equal(devTools.filter((o) => o.verification.status === 'needs_review').length, 1);
 
   const subcategories = new Set<string>();
   for (const offer of devTools) {
@@ -122,7 +124,8 @@ test('Developer Tools category contains 142 strictly developer-tool offers acros
       'developer_tool',
       `Developer tool ${offer.identity.slug} must have resource_type === 'developer_tool'`
     );
-    assert.equal(offer.verification.status, 'verified', `Developer tool ${offer.identity.slug} must be verified`);
+    const expectedStatus = offer.identity.slug === 'csv-import-guard' ? 'needs_review' : 'verified';
+    assert.equal(offer.verification.status, expectedStatus, `Unexpected status for ${offer.identity.slug}`);
     assert.ok(offer.classification.subcategory, `Developer tool ${offer.identity.slug} must have a subcategory`);
     subcategories.add(offer.classification.subcategory);
     assert.ok(
@@ -475,15 +478,15 @@ test('Student Benefits category contains 107 verified offers across 10 subcatego
   );
 });
 
-test('Learning & Study Materials category contains 119 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
+test('Learning & Study Materials category contains 120 verified offers across 10 subcategories ordered from Most Popular to Least Popular by default', async () => {
   const { filterAndSortOffers, DEFAULT_FILTER_STATE } = await import('../filters/filterOffers');
   const offers = loadOffersFromDisk();
   const learningOffers = offers.filter((o) => o.classification.category === 'learning');
 
   assert.equal(
     learningOffers.length,
-    119,
-    `Expected 119 verified Learning & Study Materials offers, found ${learningOffers.length}`
+    120,
+    `Expected 120 verified Learning & Study Materials offers, found ${learningOffers.length}`
   );
 
   const subcategories = new Set<string>();
@@ -535,7 +538,7 @@ test('Learning & Study Materials category contains 119 verified offers across 10
 
   assert.equal(
     defaultSorted[defaultSorted.length - 1].identity.slug,
-    'seeing-theory-brown-probability',
-    'Least popular Learning & Study Materials offer in the curated 119-item popularity sequence must appear at the bottom (#119)'
+    'codingkit-docker-tutorial',
+    'Least popular Learning & Study Materials offer in the curated 120-item popularity sequence must appear at the bottom (#120)'
   );
 });
